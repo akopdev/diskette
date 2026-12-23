@@ -17,6 +17,7 @@ Environment=TZ=Europe/Amsterdam
 
 [Service]
 Restart=always
+RestartSec=5
 TimeoutStartSec=900
 
 [Install]
