@@ -9,7 +9,6 @@ Image=codeberg.org/forgejo/forgejo:16-rootless
 AutoUpdate=registry
 ContainerName=forgejo
 Network=diskette.network
-PublishPort=80:3000
 PublishPort=2222:22
 Volume=/srv/projects/repositories:/repositories
 Volume=/srv/projects/packages:/packages
@@ -17,6 +16,10 @@ Volume=/srv/appdata/forgejo/data:/var/lib/gitea
 Volume=/srv/appdata/forgejo/config:/etc/gitea
 Environment=GITEA__repository__ROOT=/repositories
 Environment=GITEA__storage_packages__PATH=/packages
+Environment=GITEA__server__DOMAIN=code.fd0.lan
+Environment=GITEA__server__ROOT_URL=http://code.fd0.lan/
+Environment=GITEA__server__SSH_DOMAIN=code.fd0.lan
+Environment=GITEA__server__SSH_PORT=2222
 Environment=TZ=Europe/Amsterdam
 UserNS=keep-id:uid=1000,gid=1000
 

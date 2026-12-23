@@ -8,7 +8,7 @@ export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNT
 QUADLET_DIR=${QUADLET_DIR:-"$HOME/.config/containers/systemd"}
 SYSTEMD_DIR=${SYSTEMD_DIR:-"$HOME/.config/systemd/user"}
 ENV_FILE="$REPO_ROOT/.env"
-SERVICES="postgres.service jellyfin.service syncthing.service forgejo.service navidrome.service valkey.service immich.service immich-proxy.service youtube-watch-later.service"
+SERVICES="postgres.service jellyfin.service syncthing.service forgejo.service navidrome.service valkey.service immich.service immich-proxy.service caddy.service youtube-watch-later.service"
 
 info() {
 	printf '\033[33m[ INFO ]\033[0m %s\n' "$*"
@@ -148,7 +148,7 @@ cmd_install() {
 
 	info "Creating data directories"
 	sudo mkdir -p /srv/media /srv/media/Downloads /srv/media/Music /srv/media/Photos /srv/sync /srv/projects/{repositories,packages} /srv/databases/postgres/data
-	sudo mkdir -p /srv/appdata/jellyfin/{config,cache} /srv/appdata/syncthing /srv/appdata/forgejo/{data,config} /srv/appdata/navidrome /srv/appdata/postgres/backup
+	sudo mkdir -p /srv/appdata/jellyfin/{config,cache} /srv/appdata/syncthing /srv/appdata/forgejo/{data,config} /srv/appdata/navidrome /srv/appdata/postgres/backup /srv/appdata/caddy/{data,config}
 	sudo chown -R "$(id -un)":"$(id -gn)" /srv/media /srv/sync /srv/projects /srv/databases /srv/appdata
 
 	info "Enabling linger for $(id -un)"
@@ -212,7 +212,7 @@ cmd_restore() {
 	podman exec -i postgres psql -U postgres </srv/appdata/postgres/backup/all-databases.sql
 
 	info "Starting remaining services"
-	systemctl --user start jellyfin.service syncthing.service forgejo.service navidrome.service valkey.service immich.service immich-proxy.service
+	systemctl --user start jellyfin.service syncthing.service forgejo.service navidrome.service valkey.service immich.service immich-proxy.service caddy.service
 }
 
 cmd_start() {
