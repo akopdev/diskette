@@ -39,7 +39,7 @@ Caddy serves every web UI over plain HTTP:
 
     http://code.fd0.lan         Forgejo
     http://photo.fd0.lan        Immich
-    http://media.fd0.lan        Jellyfin
+    http://video.fd0.lan        Jellyfin
     http://audio.fd0.lan        Navidrome
     http://files.fd0.lan        Syncthing
 

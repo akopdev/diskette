@@ -1,11 +1,3 @@
-# Diskette reverse proxy.
-#
-# The server lives on an offline LAN, so HTTPS and ACME are disabled
-# entirely: Caddy never contacts a certificate authority and serves
-# every site over plain HTTP. Each `http://` prefix pins a site to port 80.
-#
-# Clients must resolve fd0.lan and *.fd0.lan to this server
-# (e.g. a wildcard DNS record on the router).
 {
 	auto_https off
 	skip_install_trust
@@ -20,7 +12,7 @@ http://fd0.lan {
 		<ul>
 			<li><a href="http://code.fd0.lan">forgejo</a></li>
 			<li><a href="http://photo.fd0.lan">immich</a></li>
-			<li><a href="http://media.fd0.lan">jellyfin</a></li>
+			<li><a href="http://video.fd0.lan">jellyfin</a></li>
 			<li><a href="http://audio.fd0.lan">navidrome</a></li>
 			<li><a href="http://files.fd0.lan">syncthing</a></li>
 		</ul>
@@ -35,7 +27,7 @@ http://photo.fd0.lan {
 	reverse_proxy immich:2283
 }
 
-http://media.fd0.lan {
+http://video.fd0.lan {
 	reverse_proxy jellyfin:8096
 }
 
