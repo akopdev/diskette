@@ -12,8 +12,7 @@ http://fd0.lan {
 		<ul>
 			<li><a href="http://code.fd0.lan">forgejo</a></li>
 			<li><a href="http://photo.fd0.lan">immich</a></li>
-			<li><a href="http://video.fd0.lan">jellyfin</a></li>
-			<li><a href="http://audio.fd0.lan">navidrome</a></li>
+			<li><a href="http://media.fd0.lan">jellyfin</a></li>
 			<li><a href="http://files.fd0.lan">syncthing</a></li>
 		</ul>
 		HTML 200
@@ -27,12 +26,8 @@ http://photo.fd0.lan {
 	reverse_proxy immich:2283
 }
 
-http://video.fd0.lan {
+http://media.fd0.lan {
 	reverse_proxy jellyfin:8096
-}
-
-http://audio.fd0.lan {
-	reverse_proxy navidrome:4533
 }
 
 http://files.fd0.lan {

@@ -8,7 +8,7 @@ export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNT
 QUADLET_DIR=${QUADLET_DIR:-"$HOME/.config/containers/systemd"}
 SYSTEMD_DIR=${SYSTEMD_DIR:-"$HOME/.config/systemd/user"}
 ENV_FILE="$REPO_ROOT/.env"
-SERVICES="postgres.service jellyfin.service syncthing.service forgejo.service navidrome.service valkey.service immich.service immich-proxy.service caddy.service youtube-watch-later.service"
+SERVICES="postgres.service jellyfin.service syncthing.service forgejo.service valkey.service immich.service immich-proxy.service caddy.service youtube-watch-later.service"
 
 info() {
 	printf '\033[33m[ INFO ]\033[0m %s\n' "$*"
@@ -102,7 +102,6 @@ DATA_DIRS="
 /srv/appdata/jellyfin /srv/appdata/jellyfin/config /srv/appdata/jellyfin/cache
 /srv/appdata/syncthing
 /srv/appdata/forgejo /srv/appdata/forgejo/data /srv/appdata/forgejo/config
-/srv/appdata/navidrome
 /srv/appdata/postgres /srv/appdata/postgres/backup
 /srv/appdata/caddy /srv/appdata/caddy/data /srv/appdata/caddy/config
 "
@@ -207,7 +206,7 @@ cmd_backup() {
 		|| error "pg_dumpall failed. Aborting backup ..."
 
 	info "Running restic backup"
-	restic backup --tag diskette --host fd0 /srv/appdata/jellyfin/config /srv/appdata/syncthing /srv/appdata/forgejo /srv/appdata/navidrome /srv/media /srv/media/Music /srv/media/Photos /srv/projects /srv/appdata/postgres/backup
+	restic backup --tag diskette --host fd0 /srv/appdata/jellyfin/config /srv/appdata/syncthing /srv/appdata/forgejo /srv/media /srv/media/Music /srv/media/Photos /srv/projects /srv/appdata/postgres/backup
 
 	info "Pruning old snapshots"
 	restic forget --tag diskette --host fd0 --prune --keep-last 3
@@ -233,7 +232,7 @@ cmd_restore() {
 	podman exec -i postgres psql -U postgres </srv/appdata/postgres/backup/all-databases.sql
 
 	info "Starting remaining services"
-	systemctl --user start jellyfin.service syncthing.service forgejo.service navidrome.service valkey.service immich.service immich-proxy.service caddy.service
+	systemctl --user start jellyfin.service syncthing.service forgejo.service valkey.service immich.service immich-proxy.service caddy.service
 }
 
 cmd_start() {
