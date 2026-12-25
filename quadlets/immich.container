@@ -18,7 +18,6 @@ Environment=DB_USERNAME=${POSTGRES_USER}
 Environment=DB_PASSWORD=${POSTGRES_PASSWORD}
 Environment=DB_DATABASE_NAME=immich
 Environment=REDIS_HOSTNAME=valkey
-Environment=IMMICH_MACHINE_LEARNING_ENABLED=false
 Environment=TZ=Europe/Amsterdam
 
 [Service]
